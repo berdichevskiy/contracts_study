@@ -21,13 +21,31 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read deploy manifest
+        id: manifest
+        run: |
+          URL=$(jq -r '.url' site-deploy.json)
+          SHA=$(jq -r '.sha256' site-deploy.json)
+          if [ -z "$URL" ] || [ "$URL" = "null" ] || [ -z "$SHA" ] || [ "$SHA" = "null" ]; then
+            echo "Invalid site-deploy.json"
+            exit 1
+          fi
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "sha256=$SHA" >> "$GITHUB_OUTPUT"
+
       - name: Download site archive
+        env:
+          SITE_URL: ${{ steps.manifest.outputs.url }}
+          SITE_SHA256: ${{ steps.manifest.outputs.sha256 }}
         run: |
           curl -fL --retry 3 --retry-delay 10 \
             -A "Mozilla/5.0 (X11; Linux x86_64) course-deployer/1.0" \
             -e "https://qu.ax/Al4zM" \
-            -o /tmp/site.zip "https://qu.ax/x/Al4zM.zip"
-          echo "90fe60f344f48c673bf94496045f0c51108c3bffee240ffa0d4b9fe12e2475ea  /tmp/site.zip" | sha256sum -c -
+            -o /tmp/site.zip "$SITE_URL"
+          echo "${SITE_SHA256}  /tmp/site.zip" | sha256sum -c -
 
       - name: Unpack site archive
         run: |
@@ -45,19 +63,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -qm "Course site v3"
+          git commit -qm "Course site update"
           git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v4
         with:
           path: /tmp/site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
