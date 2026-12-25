@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квиз по курсу — ТурбоКонтракт</title>
+<meta name="description" content="Вопросы из всех модулей курса с мгновенной обратной связью и пояснениями.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ТК</span><span class="brand-text"><strong>ТурбоКонтракт</strong><small>Настройка шаблонов договоров</small></span></a>
+<nav class="site-nav" aria-label="Основная навигация">
+<a class="nav-link" href="index.html">Главная</a><a class="nav-link" href="settings.html">Справочник настроек</a><a class="nav-link is-active" href="quiz.html" aria-current="page">Квиз</a><a class="nav-link" href="user.html">Памятки пользователю</a><a class="nav-link" href="notes.html">Заметки и вопросы</a>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Проверьте себя</h1>
+<p class="lead">Вопросы из всех модулей курса. После ответа сразу показывается правильный вариант и пояснение.</p>
+<div class="quiz-controls"><span class="muted">Режим:</span><button type="button" class="btn is-active" data-quiz-mode="1" aria-pressed="true">По одному</button><button type="button" class="btn" data-quiz-mode="5" aria-pressed="false">По пять</button><button type="button" class="btn" data-quiz-reset="1">Сбросить</button></div>
+<p class="muted" data-quiz-status aria-live="polite"></p>
+<p class="muted">Всего вопросов: 52. Ответы и лучший результат сохраняются в браузере (localStorage).</p>
+<div id="quiz-area"></div>
+<section class="card" id="quiz-result" hidden></section>
+<p class="btn-row"><a class="btn" href="index.html">К списку модулей</a></p>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>Учебный курс «ТурбоКонтракт: настройка шаблонов договоров». Скриншоты обезличены: персональные данные и реквизиты договоров закрыты масками.</p>
+<p class="muted">Работает офлайн: без внешних шрифтов, CDN и сетевых запросов.</p>
+</div></footer>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
