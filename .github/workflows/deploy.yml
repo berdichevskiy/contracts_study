@@ -41,9 +41,13 @@ jobs:
           SITE_URL: ${{ steps.manifest.outputs.url }}
           SITE_SHA256: ${{ steps.manifest.outputs.sha256 }}
         run: |
+          # Referer вычисляется из URL архива автоматически:
+          # https://qu.ax/x/<ID>.zip -> https://qu.ax/<ID>
+          # Для сторонних хостингов заголовок Referer безвреден.
+          REFERER=$(printf '%s' "$SITE_URL" | sed -E 's#/x/#/#; s#\.zip$##')
           curl -fL --retry 3 --retry-delay 10 \
             -A "Mozilla/5.0 (X11; Linux x86_64) course-deployer/1.0" \
-            -e "https://qu.ax/Al4zM" \
+            -e "$REFERER" \
             -o /tmp/site.zip "$SITE_URL"
           echo "${SITE_SHA256}  /tmp/site.zip" | sha256sum -c -
 
